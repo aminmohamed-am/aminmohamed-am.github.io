@@ -1,8 +1,8 @@
 (function () {
   var LABEL = 'Amin Mohamed Amin \u00b7 Senior Account Manager';
-  var SLOT = 10;          // seconds each headline holds
+  var SLOT = 5;           // seconds each headline holds
   var N = 3;
-  var TOTAL = SLOT * N;   // 30s loop
+  var TOTAL = SLOT * N;   // full loop
   var MOBILE_SIZE = 34;   // approved phone size
 
   var PAIRS = [
@@ -34,8 +34,10 @@
       'animation-fill-mode:both!important}',
       '@keyframes pf-hero3{',
       '0%{opacity:0;transform:translateY(24px) scale(.98)}',
-      '2.13%,31.2%{opacity:1;transform:none}',
+      '4.27%,29.07%{opacity:1;transform:none}',
       '33.33%,to{opacity:0;transform:translateY(-24px) scale(.98)}}',
+      '.pf-tag-name{display:block;font-weight:700}',
+      '.pf-tag-role{display:block;font-weight:400}',
       '.pf-sub-wrap{position:relative;max-width:480px;margin-top:24px}',
       '.pf-sub-wrap .pf-sub{position:absolute;left:0;top:0;width:100%;margin:0}'
     ].join('');
@@ -173,7 +175,31 @@
     for (j = 0; j < N; j++) maxH = Math.max(maxH, subs[j].offsetHeight);
     wrap.style.height = Math.max(maxH, beforeSubH) + 'px';
 
-    if (tag) tag.textContent = LABEL;
+    if (tag) {
+      // reset to the single-line label so the measurement is always from the same start
+      tag.style.marginBottom = '';
+      tag.style.marginTop = '';
+      tag.textContent = LABEL;
+      var h0 = tag.offsetHeight;
+      var mb0 = parseFloat(getComputedStyle(tag).marginBottom) || 0;
+
+      tag.textContent = '';
+      var l1 = document.createElement('span');
+      l1.className = 'pf-tag-name';
+      l1.textContent = 'Amin Mohamed Amin';
+      var l2 = document.createElement('span');
+      l2.className = 'pf-tag-role';
+      l2.textContent = 'Senior Account Manager';
+      tag.appendChild(l1);
+      tag.appendChild(l2);
+
+      var h1 = tag.offsetHeight;
+      // the extra line is absorbed half above and half below the label, so the
+      // hero content keeps its exact height and nothing below the label moves
+      var half = (h1 - h0) / 2;
+      tag.style.marginTop = (-half) + 'px';
+      tag.style.marginBottom = Math.max(0, mb0 - half) + 'px';
+    }
     stage.setAttribute('data-hero-lines', 'done');
     return true;
   }
