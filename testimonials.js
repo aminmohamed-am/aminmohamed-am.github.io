@@ -1,0 +1,206 @@
+(function () {
+  // Amin sends the quotes one at a time, 2 in English and 6 in Arabic, mixed in
+  // this order. Real quotes are used verbatim; the rest stay visible placeholders.
+  var QUOTES = [
+    { en: 'Amin, I really appreciate how you managed our account You were always attentive to our needs quick to respond, and clear in your communication It made the whole experience much smoother and I always felt that our business was in good hands.' },
+    { en: 'What I appreciated most about working with you Amin, was your ability to understand our business beyond the marketing requirements You always came up with thoughtful ideas and recommendations that aligned with our goals Your input was genuinely valuable to our team' },
+    { ar: 'بصراحة يا أمين، التعامل معاك كان مريح جدًا كنت دايمًا فاهم إحنا محتاجين إيه وبتتابع معانا كل التفاصيل باستمرار و أكتر حاجة قدرتها فيك إنك بتسمع للعميل وبتحاول توصل معاه لأفضل نتيجة' },
+    { ar: 'أمين حابب أشكرك على مجهودك معانا كنت دايمًا بتقدم أفكار مختلفة وبتناقش معانا في أفضل طريقة نحقق بيها أهدافنا مش مجرد تنفيذ المطلوب وخلاص و واضح إن عندك فهم كويس للتسويق وطبيعة البيزنس' },
+    { ar: 'من الحاجات اللي فرقت معانا في الشغل معاك يا أمين هي قدرتك على تنظيم التيمات ومتابعة التنفيذ حتى لما كان بيحصل ضغط أو تغييرات في المطلوب كنت بتعرف ترتب الأولويات وتخلي الشغل مستمر بشكل منظم' },
+    { ar: 'أمين يعطيك العافية على تعاونك معنا كنت دائمًا حريص على متابعة التفاصيل والتأكد إن كل شيء ماشي حسب المتفق عليه تواصلك واضح واهتمامك بالشغل كان ملحوظ، وسعدنا جدًا بالتعامل معك' },
+    { ar: 'اللي ميّز تجربتنا معاك يا أمين هو اهتمامك بفهم احتياجاتنا قبل ما تقترح أي حلول كنت تسمع لنا وتشاركنا أفكار مناسبة لطبيعة نشاطنا وهذا خلّى التعاون بيننا أسهل وأكثر فاعلية شكرًا لك يا أمين' },
+    { ar: 'أمين بصراحة ارتحنا كثير في التعامل معك كنت دائمًا قريب من احتياجاتنا وتحرص إن الصورة تكون واضحة لنا في كل مرحلة أكثر شيء نقدّره فيك إنك ما تكتفي بمتابعة الشغل لكن تهتم إن النتيجة النهائية تكون على مستوى توقعاتنا تجربة مميزة وشكرًا لك على احترافيتك' }
+  ];
+  var PLACEHOLDER = 'This card is waiting for its quote.';
+
+  var css = [
+    '.pf-marquee{position:relative;margin-top:34px;overflow:hidden;cursor:pointer;contain:content;',
+    '-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);',
+    'mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}',
+    '.pf-marquee:focus-visible{outline:2px solid #f5dabf;outline-offset:6px;border-radius:12px}',
+    '.pf-mtrack{display:flex;width:max-content;animation-name:pf-marq;animation-timing-function:linear;',
+    'animation-iteration-count:infinite;will-change:transform}',
+    '@keyframes pf-marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}',
+    '.pf-mrow{display:flex;align-items:stretch;gap:16px;padding-right:16px}',
+    '.pf-tcard{width:470px;max-width:86vw;flex:0 0 auto;padding:26px 28px;gap:10px;aspect-ratio:16/10;',
+    'height:auto;justify-content:flex-start}',
+    '.pf-tquote{font-size:38px;line-height:.8;color:#f5dabf;opacity:.5;font-weight:700}',
+    '.pf-ttext{font-size:15px;line-height:1.62;letter-spacing:-.01em;color:#e2d8cd}',
+    '.pf-ttext.ph{color:#a5a5b3}',
+    '.pf-tph{margin-top:auto;align-self:flex-start;font-size:10px;font-weight:600;letter-spacing:.18em;',
+    'text-transform:uppercase;color:#d98089;border:1px solid rgba(217,128,137,.5);padding:5px 9px;border-radius:999px}',
+    '.pf-tcard[dir="rtl"]{text-align:right}',
+    '.pf-tcard[dir="rtl"] .pf-ttext{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;',
+    'font-size:16px;line-height:1.95;letter-spacing:0;color:#e6dcd1}',
+    '.pf-tcard[dir="rtl"] .pf-tquote{color:#f5dabf}',
+    '.pf-marquee:hover .pf-mtrack,.pf-marquee:focus-within .pf-mtrack{animation-play-state:paused}',
+    '.pf-marquee.is-paused .pf-mtrack{animation-play-state:paused!important}',
+    '@media(max-width:767px){.pf-links{gap:2px;justify-content:space-between;overflow-x:auto;',
+    'scrollbar-width:none;-webkit-overflow-scrolling:touch}.pf-links::-webkit-scrollbar{display:none}',
+    '.pf-links a{font-size:12.5px;letter-spacing:0;padding:8px 3px;white-space:nowrap}}',
+    '@media(max-width:767px){.pf-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);',
+    'mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}',
+    '.pf-tcard{width:330px;padding:18px 18px 16px;aspect-ratio:16/10;gap:6px}',
+    '.pf-ttext{font-size:13.5px;line-height:1.55}.pf-tquote{font-size:26px}',
+    '.pf-tcard[dir="rtl"] .pf-ttext{font-size:13.5px;line-height:1.72}}',
+    '@media(prefers-reduced-motion:reduce){.pf-marquee{overflow-x:auto;cursor:default}',
+    '.pf-marquee .pf-mtrack{animation:none!important}}'
+  ].join('');
+
+  function addStyle() {
+    if (document.getElementById('pf-testi-style')) return;
+    var st = document.createElement('style');
+    st.id = 'pf-testi-style';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function card(item, i) {
+    var c = document.createElement('article');
+    c.className = 'pf-glass pf-tcard';
+    var text = item ? (item.ar || item.en) : null;
+    if (item && item.ar) {
+      c.setAttribute('dir', 'rtl');
+      c.setAttribute('lang', 'ar');
+    }
+    var q = document.createElement('span');
+    q.className = 'pf-tquote';
+    q.setAttribute('aria-hidden', 'true');
+    q.textContent = (item && item.ar) ? '\u201D' : '\u201C';
+    c.appendChild(q);
+    var p = document.createElement('p');
+    p.className = 'pf-ttext' + (text ? '' : ' ph');
+    p.textContent = text || PLACEHOLDER;
+    c.appendChild(p);
+    if (!text) {
+      var b = document.createElement('span');
+      b.className = 'pf-tph';
+      b.textContent = 'Placeholder \u00B7 card ' + (i + 1) + ' of 8';
+      c.appendChild(b);
+    }
+    return c;
+  }
+
+  function row() {
+    var r = document.createElement('div');
+    r.className = 'pf-mrow';
+    QUOTES.forEach(function (t, i) { r.appendChild(card(t, i)); });
+    return r;
+  }
+
+  var durSec = 52;
+  function setDuration(track) {
+    var w = track.scrollWidth / 2;
+    durSec = Math.max(28, Math.round(w / 55));
+    track.style.animationDuration = durSec + 's';
+  }
+
+  function translateX(el, win) {
+    var m = win.getComputedStyle(el).transform;
+    if (!m || m === 'none') return 0;
+    var inner = m.match(/matrix3?d?\(([^)]+)\)/);
+    if (!inner) return 0;
+    var v = inner[1].split(',').map(parseFloat);
+    return v.length === 16 ? v[12] : v[4];
+  }
+
+  function build() {
+    var sec = document.createElement('section');
+    sec.className = 'pf-sec';
+    sec.id = 'testimonials';
+
+    var kick = document.createElement('p');
+    kick.className = 'pf-kick';
+    kick.textContent = 'Client testimonials';
+    sec.appendChild(kick);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'pf-marquee';
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'Client testimonials, scrolling. Press Enter to pause or resume.');
+
+    var track = document.createElement('div');
+    track.className = 'pf-mtrack';
+    var r1 = row(), r2 = row();
+    r2.setAttribute('aria-hidden', 'true');
+    track.appendChild(r1);
+    track.appendChild(r2);
+    wrap.appendChild(track);
+    sec.appendChild(wrap);
+
+    var frac = 0;
+    function toggle() {
+      var on = wrap.classList.contains('is-paused');
+      wrap.classList.toggle('is-paused', !on);
+      wrap.setAttribute('data-paused', on ? 'false' : 'true');
+      var win = window, half = (track.scrollWidth / 2) || 1;
+      if (!on) {
+        frac = Math.min(1, Math.abs(translateX(track, win)) / half);
+        track.style.transform = 'translate3d(' + (-(frac * half)).toFixed(2) + 'px,0,0)';
+        track.style.animation = 'none';
+      } else {
+        track.style.animation = '';
+        track.style.animationDuration = durSec + 's';
+        track.style.animationDelay = '-' + (frac * durSec).toFixed(2) + 's';
+        track.style.transform = '';
+      }
+      wrap.setAttribute('aria-label', on
+        ? 'Client testimonials, scrolling. Press Enter to pause or resume.'
+        : 'Client testimonials, paused. Press Enter to resume.');
+    }
+    wrap.addEventListener('click', toggle);
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+
+    setTimeout(function () { setDuration(track); }, 60);
+    var t;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { setDuration(track); }, 250);
+    });
+    return sec;
+  }
+
+  function addNav() {
+    if (document.querySelector('.pf-links a[href="#testimonials"]')) return;
+    var links = document.querySelector('.pf-links');
+    if (!links) return;
+    var a = document.createElement('a');
+    a.setAttribute('href', '#testimonials');
+    a.textContent = 'Testimonials';
+    var contact = links.querySelector('a[href="#contact"]');
+    if (contact) links.insertBefore(a, contact);
+    else links.appendChild(a);
+  }
+
+  function ensure() {
+    addNav();
+    var anchor = document.getElementById('contact') || document.querySelector('.pf-foot');
+    if (!anchor || !anchor.parentNode) return false;
+    if (document.getElementById('testimonials')) return true;
+    addStyle();
+    anchor.parentNode.insertBefore(build(), anchor.nextSibling);
+    return true;
+  }
+
+  var tries = 0;
+  (function wait() {
+    if (ensure()) return;
+    if (++tries > 80) return;
+    setTimeout(wait, 100);
+  })();
+
+  window.addEventListener('load', function () {
+    ensure();
+    var mo = new MutationObserver(function () {
+      if (!document.getElementById('testimonials')) ensure();
+    });
+    try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    setTimeout(function () { mo.disconnect(); }, 20000);
+  });
+})();
