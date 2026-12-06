@@ -1,7 +1,4 @@
 (function () {
-  var HEAD_1 = 'Senior Account Manager \u2013 ';
-  var HEAD_2 = 'Core Skills';
-
   var CARDS = [
     ['Account & Client Management', ['Strategic Account Management', 'Client Relationship Management', 'Client Retention & Satisfaction', 'Stakeholder Management']],
     ['Strategy & Business Growth', ['Marketing Strategy Development', 'Business Development', 'Upselling & Cross-selling', 'Account Growth & Revenue Management']],
@@ -34,10 +31,9 @@
 
     var h2 = document.createElement('h2');
     h2.className = 'pf-h2';
-    h2.appendChild(document.createTextNode(HEAD_1));
     var g = document.createElement('span');
     g.className = 'pf-g';
-    g.textContent = HEAD_2;
+    g.textContent = 'Skills';
     h2.appendChild(g);
     sec.appendChild(h2);
 
@@ -63,8 +59,19 @@
     return sec;
   }
 
+  function addNav() {
+    var aboutLink = document.querySelector('.pf-links a[href="#about"]');
+    if (!aboutLink) return;
+    if (document.querySelector('.pf-links a[href="#skills"]')) return;
+    var sk = document.createElement('a');
+    sk.setAttribute('href', '#skills');
+    sk.textContent = 'Skills';
+    aboutLink.parentNode.insertBefore(sk, aboutLink.nextSibling);
+  }
+
   var reinserts = 0;
   function ensure() {
+    addNav();
     var about = document.getElementById('about');
     if (!about || !about.parentNode) return false;
     if (document.getElementById('skills')) return true;
