@@ -14,7 +14,8 @@
   var PLACEHOLDER = 'This card is waiting for its quote.';
 
   var css = [
-    '.pf-marquee{position:relative;margin-top:34px;overflow:hidden;cursor:pointer;contain:content;',
+    '.pf-marquee{position:relative;margin-top:34px;overflow:hidden;cursor:pointer;contain:content;touch-action:pan-y;-webkit-user-select:none;user-select:none}',
+    '.pf-marquee.is-dragging{cursor:grabbing}',
     '-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);',
     'mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}',
     '.pf-marquee:focus-visible{outline:2px solid #f5dabf;outline-offset:6px;border-radius:12px}',
@@ -22,7 +23,7 @@
     'animation-iteration-count:infinite;will-change:transform}',
     '@keyframes pf-marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}',
     '.pf-mrow{display:flex;align-items:stretch;gap:16px;padding-right:16px}',
-    '.pf-tcard{width:470px;max-width:86vw;flex:0 0 auto;padding:26px 28px;gap:10px;aspect-ratio:16/10;',
+    '.pf-tcard{width:470px;max-width:86vw;flex:0 0 auto;padding:24px 26px 22px;gap:8px;',
     'height:auto;justify-content:flex-start}',
     '.pf-tquote{font-size:38px;line-height:.8;color:#f5dabf;opacity:.5;font-weight:700}',
     '.pf-ttext{font-size:15px;line-height:1.62;letter-spacing:-.01em;color:#e2d8cd}',
@@ -37,12 +38,17 @@
     '.pf-marquee.is-paused .pf-mtrack{animation-play-state:paused!important}',
     '@media(max-width:767px){.pf-links{gap:2px;justify-content:space-between;overflow-x:auto;',
     'scrollbar-width:none;-webkit-overflow-scrolling:touch}.pf-links::-webkit-scrollbar{display:none}',
-    '.pf-links a{font-size:12.5px;letter-spacing:0;padding:8px 3px;white-space:nowrap}}',
+    '.pf-links a{font-size:12px;letter-spacing:0;padding:8px 2px;white-space:nowrap}',
     '@media(max-width:767px){.pf-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);',
     'mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}',
-    '.pf-tcard{width:330px;padding:18px 18px 16px;aspect-ratio:16/10;gap:6px}',
-    '.pf-ttext{font-size:13.5px;line-height:1.55}.pf-tquote{font-size:26px}',
-    '.pf-tcard[dir="rtl"] .pf-ttext{font-size:13.5px;line-height:1.72}}',
+    '.pf-tcard{width:330px;padding:16px 16px 15px;gap:5px}',
+    '.pf-ttext{font-size:13px;line-height:1.5}.pf-tquote{font-size:24px}',
+    '.pf-tcard[dir="rtl"] .pf-ttext{font-size:12.5px;line-height:1.62}',
+    '.pf-links a{font-size:11.5px}}',
+    '@media(max-width:400px){.pf-links a{font-size:11px;padding:8px 2px}}',
+    '@media(max-width:350px){.pf-sec{scroll-margin-top:150px}',
+    '.pf-links{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:2px 14px}',
+    '.pf-links a{font-size:11px;padding:6px 0;text-align:center}}',
     '@media(prefers-reduced-motion:reduce){.pf-marquee{overflow-x:auto;cursor:default}',
     '.pf-marquee .pf-mtrack{animation:none!important}}'
   ].join('');
@@ -129,27 +135,69 @@
     wrap.appendChild(track);
     sec.appendChild(wrap);
 
-    var frac = 0;
+    var frac = 0, moved = 0;
+    function half() { return (track.scrollWidth / 2) || 1; }
+    function currentOffset() { return Math.min(1, Math.abs(translateX(track, window)) / half()); }
+    function freeze(f) {
+      frac = f;
+      track.style.transform = 'translate3d(' + (-(frac * half())).toFixed(2) + 'px,0,0)';
+      track.style.animation = 'none';
+    }
+    function thaw(f) {
+      frac = f;
+      track.style.animation = '';
+      track.style.animationDuration = durSec + 's';
+      track.style.animationDelay = '-' + (frac * durSec).toFixed(2) + 's';
+      track.style.transform = '';
+    }
+    function setPaused(on) {
+      wrap.classList.toggle('is-paused', on);
+      wrap.setAttribute('data-paused', on ? 'true' : 'false');
+      wrap.setAttribute('aria-label', on
+        ? 'Client testimonials, paused. Press Enter to resume.'
+        : 'Client testimonials, scrolling. Press Enter to pause or resume.');
+    }
     function toggle() {
       var on = wrap.classList.contains('is-paused');
-      wrap.classList.toggle('is-paused', !on);
-      wrap.setAttribute('data-paused', on ? 'false' : 'true');
-      var win = window, half = (track.scrollWidth / 2) || 1;
-      if (!on) {
-        frac = Math.min(1, Math.abs(translateX(track, win)) / half);
-        track.style.transform = 'translate3d(' + (-(frac * half)).toFixed(2) + 'px,0,0)';
-        track.style.animation = 'none';
-      } else {
-        track.style.animation = '';
-        track.style.animationDuration = durSec + 's';
-        track.style.animationDelay = '-' + (frac * durSec).toFixed(2) + 's';
-        track.style.transform = '';
-      }
-      wrap.setAttribute('aria-label', on
-        ? 'Client testimonials, scrolling. Press Enter to pause or resume.'
-        : 'Client testimonials, paused. Press Enter to resume.');
+      if (on) { thaw(frac); setPaused(false); } else { freeze(currentOffset()); setPaused(true); }
     }
-    wrap.addEventListener('click', toggle);
+    var dragging = false, startX = 0, startOffset = 0, wasPaused = false;
+    wrap.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; moved = 0; startX = e.clientX;
+      wasPaused = wrap.classList.contains('is-paused');
+      startOffset = wasPaused ? frac : currentOffset();
+      freeze(startOffset);
+      wrap.classList.add('is-dragging');
+      if (wrap.setPointerCapture) { try { wrap.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > moved) moved = Math.abs(dx);
+      if (moved > 3 && e.cancelable) e.preventDefault();
+      var h = half();
+      var off = startOffset - dx / h;
+      off = ((off % 1) + 1) % 1;
+      frac = off;
+      track.style.transform = 'translate3d(' + (-(off * h)).toFixed(2) + 'px,0,0)';
+      track.style.animation = 'none';
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      wrap.classList.remove('is-dragging');
+      if (wasPaused) {
+        setPaused(true);
+        track.style.transform = 'translate3d(' + (-(frac * half())).toFixed(2) + 'px,0,0)';
+      } else { thaw(frac); setPaused(false); }
+    }
+    wrap.addEventListener('pointerup', endDrag);
+    wrap.addEventListener('pointercancel', endDrag);
+    wrap.addEventListener('click', function () {
+      if (moved > 6) { moved = 0; return; }
+      toggle();
+    });
     wrap.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
         e.preventDefault();
