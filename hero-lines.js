@@ -60,6 +60,23 @@
     return n;
   }
 
+  function lastLineWords(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, tops = [], maxTop = -1e9;
+    while ((n = w.nextNode())) {
+      var s = n.nodeValue, re = /\S+/g, m;
+      while ((m = re.exec(s))) {
+        var r = document.createRange();
+        r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        var t = r.getBoundingClientRect().top;
+        tops.push(t);
+        if (t > maxTop) maxTop = t;
+      }
+    }
+    var tol = parseFloat(getComputedStyle(el).fontSize) * 0.6, c = 0, i;
+    for (i = 0; i < tops.length; i++) if (maxTop - tops[i] <= tol) c++;
+    return c;
+  }
+
   function fits(el, stage, maxLines) {
     return lineCount(el) <= maxLines && el.offsetHeight <= stage.clientHeight + 1;
   }
@@ -109,19 +126,33 @@
     }
 
     if (wide) {
-      // desktop: per headline size, each fills the fixed 230px box in two lines
-      for (i = 0; i < N; i++) {
-        var f = parseFloat(getComputedStyle(lines[i]).fontSize);
-        lines[i].style.fontSize = f + 'px';
-        while (f > 28 && !fits(lines[i], stage, 2)) { f -= 0.5; lines[i].style.fontSize = f + 'px'; }
+      // desktop: the approved sizes 76 / 66.5 / 75, kept in proportion.
+      // if the visitor's font is wider and one headline would take a third line,
+      // all three scale down together so the rotation keeps one consistent size.
+      var bases = [76, 66.5, 75], sc = 1, ok = true, step;
+      for (step = 0; step <= 40; step++) {
+        sc = 1 - step * 0.01;
+        ok = true;
+        for (i = 0; i < N; i++) {
+          lines[i].style.fontSize = (bases[i] * sc).toFixed(2) + 'px';
+          if (!fits(lines[i], stage, 2)) { ok = false; break; }
+        }
+        if (ok) break;
       }
+      for (i = 0; i < N; i++) lines[i].style.fontSize = (bases[i] * sc).toFixed(2) + 'px';
     } else {
-      // phone: the approved 34px for all three; only shrink if it cannot fit the 150px box
-      for (i = 0; i < N; i++) {
-        var m = MOBILE_SIZE;
-        lines[i].style.fontSize = m + 'px';
-        while (m > 20 && lines[i].offsetHeight > stage.clientHeight + 1) { m -= 0.5; lines[i].style.fontSize = m + 'px'; }
+      // phone: the approved 34px for all three, stepped down only if a headline
+      // would take a fourth line or strand a single word, so nothing overflows
+      var m = MOBILE_SIZE, okm;
+      for (; m > 20; m -= 0.5) {
+        okm = true;
+        for (i = 0; i < N; i++) {
+          lines[i].style.fontSize = m + 'px';
+          if (lineCount(lines[i]) > 3 || lines[i].offsetHeight > stage.clientHeight + 1 || lastLineWords(lines[i]) < 2) { okm = false; break; }
+        }
+        if (okm) break;
       }
+      for (i = 0; i < N; i++) lines[i].style.fontSize = m + 'px';
     }
 
     // sub: same slot timing, fixed reserved height so nothing below jumps
