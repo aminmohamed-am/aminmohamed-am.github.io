@@ -38,7 +38,7 @@
     '.pf-marquee.is-paused .pf-mtrack{animation-play-state:paused!important}',
     '@media(max-width:767px){.pf-links{gap:2px;justify-content:space-between;overflow-x:auto;',
     'scrollbar-width:none;-webkit-overflow-scrolling:touch}.pf-links::-webkit-scrollbar{display:none}',
-    '.pf-links a{font-size:12px;letter-spacing:0;padding:8px 2px;white-space:nowrap}',
+    '.pf-links a{font-size:12px;letter-spacing:0;padding:8px 2px;white-space:nowrap}}',
     '@media(max-width:767px){.pf-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);',
     'mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}',
     '.pf-tcard{width:330px;padding:16px 16px 15px;gap:5px}',
@@ -50,7 +50,13 @@
     '.pf-links{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:2px 14px}',
     '.pf-links a{font-size:11px;padding:6px 0;text-align:center}}',
     '@media(prefers-reduced-motion:reduce){.pf-marquee{overflow-x:auto;cursor:default}',
-    '.pf-marquee .pf-mtrack{animation:none!important}}'
+    '.pf-marquee .pf-mtrack{animation:none!important}}',
+    '.pf-marquee .pf-glass.pf-tcard{position:relative;overflow:hidden;background:linear-gradient(152deg,rgba(255,255,255,.155),rgba(255,255,255,.055) 46%,rgba(255,255,255,.03)),radial-gradient(120% 90% at 78% 8%,rgba(126,208,196,.10),rgba(126,208,196,0) 62%),radial-gradient(120% 90% at 12% 96%,rgba(217,128,137,.09),rgba(217,128,137,0) 60%);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 28px rgba(255,255,255,.075),inset 0 -1px 0 rgba(255,255,255,.07),0 18px 44px rgba(0,0,0,.42)}',
+    '.pf-marquee .pf-glass.pf-tcard>*{position:relative;z-index:1}',
+    '.pf-marquee .pf-glass.pf-tcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(130% 78% at 20% -16%,rgba(255,255,255,.32),rgba(255,255,255,0) 60%)}',
+    '.pf-marquee .pf-glass.pf-tcard::after{content:"";position:absolute;left:9%;right:9%;top:0;height:1px;pointer-events:none;z-index:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0))}',
+    '.pf-marquee .pf-glass.pf-tcard:hover{border-color:rgba(245,218,191,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 28px rgba(255,255,255,.1),0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(245,218,191,.25)}',,
+    '.pf-nav{position:sticky; background-color:rgba(11,21,20,.88)!important; background-image:linear-gradient(152deg,rgba(255,255,255,.18),rgba(255,255,255,.06) 46%,rgba(255,255,255,.03))!important; -webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%); border:1px solid rgba(255,255,255,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 24px rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.38)} #contact{position:relative; background:linear-gradient(152deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 46%,rgba(255,255,255,.028)); -webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%); border-radius:26px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 40px rgba(255,255,255,.07),0 22px 54px rgba(0,0,0,.42)} #contact::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0; background:radial-gradient(120% 70% at 18% -12%,rgba(255,255,255,.30),rgba(255,255,255,0) 62%)} #contact::after{content:"";position:absolute;left:6%;right:6%;top:0;height:1px;pointer-events:none;z-index:0; background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0))} #contact>*{position:relative;z-index:1} #contact .pf-contacts a,#contact .pf-contacts span{ background:linear-gradient(152deg,rgba(255,255,255,.14),rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.28)} #contact .pf-soc{ background:linear-gradient(152deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important; border:1px solid rgba(255,255,255,.3)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 16px rgba(255,255,255,.08),0 10px 22px rgba(0,0,0,.3)!important; -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)} #contact .pf-cta-btn span{ background:linear-gradient(152deg,rgba(255,255,255,.20),rgba(11,21,20,.88) 52%,rgba(11,21,20,.92))!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 22px rgba(255,255,255,.07)} #contact .pf-contacts a,#contact .pf-contacts span{color:#f0edf6!important} .pf-links a{color:#f2f1f6!important}'
   ].join('');
 
   function addStyle() {
