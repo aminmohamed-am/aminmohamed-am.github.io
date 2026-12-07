@@ -348,3 +348,18 @@
   try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   setTimeout(function () { mo.disconnect(); }, 20000);
 })();
+
+(function () {
+  var css = ".pf-about-text .pf-body{text-wrap:pretty}";
+  function ensure() {
+    if (document.getElementById('pf-about-wrap-style')) return;
+    var st = document.createElement('style');
+    st.id = 'pf-about-wrap-style';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+  ensure();
+  var mo = new MutationObserver(function () { ensure(); });
+  try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  setTimeout(function () { mo.disconnect(); }, 20000);
+})();
