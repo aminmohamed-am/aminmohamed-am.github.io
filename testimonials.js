@@ -274,3 +274,21 @@
   try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   setTimeout(function () { mo.disconnect(); }, 20000);
 })();
+
+
+
+(function () {
+  var css = ".pf-stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}\n.pf-stats>.pf-stat{grid-column:span 2!important}\n.pf-stats>.pf-stat:nth-child(7){grid-column:2/span 2!important}\n.pf-stats>.pf-stat:nth-child(8){grid-column:4/span 2!important}\n@media(max-width:767px){ .pf-stats{gap:10px!important} .pf-stat{padding:14px 6px!important;gap:4px!important} .pf-stat b{font-size:26px!important;letter-spacing:-.03em} .pf-stat b small{font-size:10px!important;letter-spacing:.1em} .pf-stat.pf-multi b{font-size:19px!important;gap:4px!important;flex-wrap:wrap} .pf-stat.pf-multi b small{font-size:10px!important} .pf-stat span{font-size:10.5px!important;line-height:1.3} .pf-stat em.pf-period{font-size:9px!important}}@media(max-width:360px){ .pf-stat b{font-size:22px!important} .pf-stat.pf-multi b{font-size:16px!important} .pf-stat span{font-size:10px!important}}";
+  function ensure() {
+    if (document.getElementById('pf-stats-style')) return;
+    var st = document.createElement('style');
+    st.id = 'pf-stats-style';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+  ensure();
+  var mo = new MutationObserver(function () { ensure(); });
+  try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  setTimeout(function () { mo.disconnect(); }, 20000);
+})();
+
