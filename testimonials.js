@@ -292,3 +292,43 @@
   setTimeout(function () { mo.disconnect(); }, 20000);
 })();
 
+
+
+
+(function () {
+  var css = ".pf-glass,.pf-soc{position:relative}\n.pf-glass>*:not(.pf-pulse),.pf-soc>*:not(.pf-pulse){position:relative;z-index:1}\n.pf-glass>.pf-pulse,.pf-soc>.pf-pulse{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(130% 105% at 50% -14%,rgba(245,218,191,.26),rgba(245,218,191,.05) 46%,rgba(245,218,191,0) 70%);box-shadow:inset 0 0 0 1px rgba(245,218,191,.20),inset 0 0 30px rgba(245,218,191,.10);opacity:.14;animation:pf-breathe 4.6s ease-in-out infinite}\n@keyframes pf-breathe{0%,100%{opacity:.14}50%{opacity:1}}\n@media(prefers-reduced-motion:reduce){.pf-glass>.pf-pulse,.pf-soc>.pf-pulse{animation:none!important;opacity:.35}}";
+  function addStyle() {
+    if (document.getElementById('pf-pulse-style')) return;
+    var st = document.createElement('style');
+    st.id = 'pf-pulse-style';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+  function addLayers() {
+    var els = document.querySelectorAll('.pf-glass,.pf-soc');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.querySelector(':scope > .pf-pulse')) continue;
+      var d = document.createElement('span');
+      d.className = 'pf-pulse';
+      d.setAttribute('aria-hidden', 'true');
+      d.style.animationDelay = (-(i % 6) * 0.35) + 's';
+      el.appendChild(d);
+    }
+  }
+  function ensure() {
+    addStyle();
+    addLayers();
+  }
+  var tries = 0;
+  (function wait() {
+    ensure();
+    if (document.querySelectorAll('.pf-pulse').length > 0) return;
+    if (++tries > 80) return;
+    setTimeout(wait, 100);
+  })();
+  var mo = new MutationObserver(function () { ensure(); });
+  try { mo.observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  setTimeout(function () { mo.disconnect(); }, 25000);
+})();
+
