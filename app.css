@@ -13,6 +13,7 @@ html,body,#root{margin:0;min-height:100%;background:#06100f}.file-card{backgroun
 .pf-show-card .pf-show-row{display:flex;flex-direction:column;gap:6px}
 .pf-show-card .pf-show-row+.pf-show-row{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
 .pf-show-card b.pf-g{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.pf-show-card .pf-show-unit{font-size:11px;line-height:1.3;color:#a0a8a6;margin-top:2px}
 .pf-show-card .pf-show-who{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f5dabf}
 .pf-show-card p{font-size:14px;line-height:1.6;color:#cdbfb2;margin:4px 0 0}
 .pf-show-card .pf-period{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8d8d99;line-height:1.3}
@@ -27,6 +28,7 @@ html,body,#root{margin:0;min-height:100%;background:#06100f}.file-card{backgroun
 .pf-show-card{padding:12px 8px;gap:4px;justify-content:space-between}
 .pf-show-card b.pf-g{font-size:15px;letter-spacing:-.03em;line-height:1.1}
 .pf-show-card .pf-show-who{font-size:8px;letter-spacing:.08em;line-height:1.35}
+.pf-show-card .pf-show-unit{font-size:9px;margin-top:1px}
 .pf-show-card .pf-show-row{gap:3px}
 .pf-show-card .pf-show-row+.pf-show-row{margin-top:10px;padding-top:10px}
 .pf-show-card p{display:none}
