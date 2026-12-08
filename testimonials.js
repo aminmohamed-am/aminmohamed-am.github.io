@@ -402,3 +402,15 @@
   }
   if(!add()){var n=0,t=setInterval(function(){ if(add()||++n>48) clearInterval(t); },250);}
 })();
+
+/* Show the phone number with its country code in the Contact row (tel: link unchanged) */
+(function(){
+  var TEL="+201069392385";
+  function fix(){
+    var a=document.querySelector('#contact .pf-contacts a[href^="tel:"]');
+    if(!a) return false;
+    if(a.textContent.trim()!==TEL) a.textContent=TEL;
+    return true;
+  }
+  if(!fix()){var n=0,t=setInterval(function(){ if(fix()||++n>48) clearInterval(t); },250);}
+})();
