@@ -2,14 +2,14 @@
   // Amin sends the quotes one at a time, 2 in English and 6 in Arabic, mixed in
   // this order. Real quotes are used verbatim; the rest stay visible placeholders.
   var QUOTES = [
-    { en: 'Amin, I really appreciate how you managed our account You were always attentive to our needs quick to respond, and clear in your communication It made the whole experience much smoother and I always felt that our business was in good hands.' },
-    { en: 'What I appreciated most about working with you Amin, was your ability to understand our business beyond the marketing requirements You always came up with thoughtful ideas and recommendations that aligned with our goals Your input was genuinely valuable to our team' },
-    { ar: 'بصراحة يا أمين، التعامل معاك كان مريح جدًا كنت دايمًا فاهم إحنا محتاجين إيه وبتتابع معانا كل التفاصيل باستمرار و أكتر حاجة قدرتها فيك إنك بتسمع للعميل وبتحاول توصل معاه لأفضل نتيجة' },
-    { ar: 'أمين حابب أشكرك على مجهودك معانا كنت دايمًا بتقدم أفكار مختلفة وبتناقش معانا في أفضل طريقة نحقق بيها أهدافنا مش مجرد تنفيذ المطلوب وخلاص و واضح إن عندك فهم كويس للتسويق وطبيعة البيزنس' },
-    { ar: 'من الحاجات اللي فرقت معانا في الشغل معاك يا أمين هي قدرتك على تنظيم التيمات ومتابعة التنفيذ حتى لما كان بيحصل ضغط أو تغييرات في المطلوب كنت بتعرف ترتب الأولويات وتخلي الشغل مستمر بشكل منظم' },
-    { ar: 'أمين يعطيك العافية على تعاونك معنا كنت دائمًا حريص على متابعة التفاصيل والتأكد إن كل شيء ماشي حسب المتفق عليه تواصلك واضح واهتمامك بالشغل كان ملحوظ، وسعدنا جدًا بالتعامل معك' },
-    { ar: 'اللي ميّز تجربتنا معاك يا أمين هو اهتمامك بفهم احتياجاتنا قبل ما تقترح أي حلول كنت تسمع لنا وتشاركنا أفكار مناسبة لطبيعة نشاطنا وهذا خلّى التعاون بيننا أسهل وأكثر فاعلية شكرًا لك يا أمين' },
-    { ar: 'أمين بصراحة ارتحنا كثير في التعامل معك كنت دائمًا قريب من احتياجاتنا وتحرص إن الصورة تكون واضحة لنا في كل مرحلة أكثر شيء نقدّره فيك إنك ما تكتفي بمتابعة الشغل لكن تهتم إن النتيجة النهائية تكون على مستوى توقعاتنا تجربة مميزة وشكرًا لك على احترافيتك' }
+    { en: 'Amin, I really appreciate how you managed our account You were always attentive to our needs quick to respond, and clear in your communication It made the whole experience much smoother and I always felt that our business was in good hands.', who: 'Yellow Pages Egypt' },
+    { en: 'What I appreciated most about working with you Amin, was your ability to understand our business beyond the marketing requirements You always came up with thoughtful ideas and recommendations that aligned with our goals Your input was genuinely valuable to our team', who: 'Yellow Pages Egypt' },
+    { ar: 'بصراحة يا أمين، التعامل معاك كان مريح جدًا كنت دايمًا فاهم إحنا محتاجين إيه وبتتابع معانا كل التفاصيل باستمرار و أكتر حاجة قدرتها فيك إنك بتسمع للعميل وبتحاول توصل معاه لأفضل نتيجة', who: 'Client, Yellow Pages Egypt' },
+    { ar: 'أمين حابب أشكرك على مجهودك معانا كنت دايمًا بتقدم أفكار مختلفة وبتناقش معانا في أفضل طريقة نحقق بيها أهدافنا مش مجرد تنفيذ المطلوب وخلاص و واضح إن عندك فهم كويس للتسويق وطبيعة البيزنس', who: 'Royal Hills' },
+    { ar: 'من الحاجات اللي فرقت معانا في الشغل معاك يا أمين هي قدرتك على تنظيم التيمات ومتابعة التنفيذ حتى لما كان بيحصل ضغط أو تغييرات في المطلوب كنت بتعرف ترتب الأولويات وتخلي الشغل مستمر بشكل منظم', who: 'Yellow Pages Egypt' },
+    { ar: 'أمين يعطيك العافية على تعاونك معنا كنت دائمًا حريص على متابعة التفاصيل والتأكد إن كل شيء ماشي حسب المتفق عليه تواصلك واضح واهتمامك بالشغل كان ملحوظ، وسعدنا جدًا بالتعامل معك', who: 'Maraseel' },
+    { ar: 'اللي ميّز تجربتنا معاك يا أمين هو اهتمامك بفهم احتياجاتنا قبل ما تقترح أي حلول كنت تسمع لنا وتشاركنا أفكار مناسبة لطبيعة نشاطنا وهذا خلّى التعاون بيننا أسهل وأكثر فاعلية شكرًا لك يا أمين', who: 'Maraseel' },
+    { ar: 'أمين بصراحة ارتحنا كثير في التعامل معك كنت دائمًا قريب من احتياجاتنا وتحرص إن الصورة تكون واضحة لنا في كل مرحلة أكثر شيء نقدّره فيك إنك ما تكتفي بمتابعة الشغل لكن تهتم إن النتيجة النهائية تكون على مستوى توقعاتنا تجربة مميزة وشكرًا لك على احترافيتك', who: 'Client, Maraseel' }
   ];
   var PLACEHOLDER = 'This card is waiting for its quote.';
 
@@ -30,6 +30,10 @@
     '.pf-ttext.ph{color:#a5a5b3}',
     '.pf-tph{margin-top:auto;align-self:flex-start;font-size:10px;font-weight:600;letter-spacing:.18em;',
     'text-transform:uppercase;color:#d98089;border:1px solid rgba(217,128,137,.5);padding:5px 9px;border-radius:999px}',
+    '.pf-twho{margin-top:auto;align-self:flex-start;font-size:10px;font-weight:600;letter-spacing:.16em;',
+    'text-transform:uppercase;color:#9aa3a1;line-height:1.35}',
+    '.pf-tcard.has-who{padding-bottom:12px}',
+    '.pf-tcard[dir="rtl"] .pf-twho{align-self:flex-start;text-align:right;direction:ltr;letter-spacing:.1em}',
     '.pf-tcard[dir="rtl"]{text-align:right}',
     '.pf-tcard[dir="rtl"] .pf-ttext{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;',
     'font-size:16px;line-height:1.95;letter-spacing:0;color:#e6dcd1}',
@@ -43,6 +47,7 @@
     'mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}',
     '.pf-tcard{width:330px;padding:16px 16px 15px;gap:5px}',
     '.pf-ttext{font-size:13px;line-height:1.5}.pf-tquote{font-size:24px}',
+    '.pf-twho{font-size:9px;letter-spacing:.12em}.pf-tcard.has-who{padding-bottom:9px}',
     '.pf-tcard[dir="rtl"] .pf-ttext{font-size:12.5px;line-height:1.62}',
     '.pf-links a{font-size:11.5px}}',
     '@media(max-width:400px){.pf-links a{font-size:11px;padding:8px 2px}}',
@@ -89,6 +94,13 @@
       b.className = 'pf-tph';
       b.textContent = 'Placeholder \u00B7 card ' + (i + 1) + ' of 8';
       c.appendChild(b);
+    }
+    if (item && item.who) {
+      var at = document.createElement('span');
+      at.className = 'pf-twho';
+      at.textContent = item.who;
+      c.appendChild(at);
+      c.classList.add('has-who');
     }
     return c;
   }
